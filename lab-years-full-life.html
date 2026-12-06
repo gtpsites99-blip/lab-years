@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#1B3A2F" />
+<title>Lab Years Full Life — Black Lab Care Guide</title>
+<style>
+:root {
+  --forest: #1B3A2F; --forest-deep: #122820; --forest-mid: #2A5243;
+  --paper: #F7F1E6; --paper-card: #FFFBF4; --paper-muted: #EDE4D4;
+  --ink: #1A1F1C; --ink-soft: #3D4741; --ink-faint: #6B756F;
+  --gold: #C4A35A; --gold-deep: #A8843A; --gold-soft: #E8D5A3;
+  --danger: #B33A2B; --danger-bg: #F8E6E3; --warn: #9A6B1F; --warn-bg: #F5EBD3;
+  --ok: #2F6B4F; --ok-bg: #DCECE3; --border: #D6CBB5;
+  --shadow: 0 8px 24px rgba(18,40,32,.12); --radius: 14px; --nav-h: 64px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+*{box-sizing:border-box} html,body{margin:0;padding:0;background:var(--forest-deep);color:var(--ink);font-family:var(--font)}
+button,input,select,textarea{font:inherit} a{color:var(--forest-mid)}
+.app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;box-shadow:var(--shadow)}
+.topbar{background:linear-gradient(160deg,var(--forest),var(--forest-deep));color:var(--paper);padding:14px 16px 16px;position:sticky;top:0;z-index:20}
+.topbar h1{margin:0;font-size:1.15rem}.topbar .sub{margin:4px 0 0;font-size:.8rem;color:var(--gold-soft)}
+.disclaimer-banner{background:var(--warn-bg);color:var(--warn);border-bottom:1px solid var(--border);padding:8px 14px;font-size:.75rem;line-height:1.35}
+.view{display:none;padding:14px 14px calc(var(--nav-h)+28px)}.view.active{display:block}
+.card{background:var(--paper-card);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:1rem;color:var(--forest)}.card h3{margin:14px 0 6px;font-size:.92rem;color:var(--forest-mid)}
+.card p,.card li{font-size:.9rem;line-height:1.45;color:var(--ink-soft)}.card ul{margin:6px 0 0;padding-left:1.15rem}
+.muted{color:var(--ink-faint);font-size:.8rem}.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:600;background:var(--paper-muted);color:var(--forest)}
+.chip.gold{background:var(--gold-soft);color:var(--gold-deep)}.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.warn{background:var(--warn-bg);color:var(--warn)}.chip.danger{background:var(--danger-bg);color:var(--danger)}
+.btn{appearance:none;border:1px solid var(--border);background:var(--paper-card);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600;font-size:.88rem}
+.btn.primary{background:var(--forest);color:var(--paper);border-color:var(--forest)}.btn.gold{background:var(--gold);color:var(--forest-deep);border-color:var(--gold-deep)}
+.btn.danger{background:var(--danger-bg);color:var(--danger);border-color:#e2b4ad}.btn.block{width:100%}.btn.small{padding:6px 10px;font-size:.78rem}
+.field{margin-bottom:10px}.field label{display:block;font-size:.78rem;font-weight:600;color:var(--ink-soft);margin-bottom:4px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1 1 auto;min-width:96px;border:1px solid var(--border);background:var(--paper-card);border-radius:999px;padding:8px 10px;font-size:.72rem;font-weight:600;color:var(--ink-soft);cursor:pointer}
+.tabs button.active{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.tabs button.current-stage{box-shadow:inset 0 0 0 2px var(--gold)}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--paper-muted)}
+.check-item:last-child{border-bottom:0}.check-item input{width:20px;height:20px;margin-top:2px;accent-color:var(--forest);flex:0 0 auto}
+.check-item .label{flex:1;font-size:.9rem;line-height:1.35}.check-item.done .label{text-decoration:line-through;color:var(--ink-faint)}
+.progress{height:10px;background:var(--paper-muted);border-radius:999px;overflow:hidden;margin:8px 0}
+.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--forest-mid),var(--gold));width:0%;transition:width .25s}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:var(--paper-muted);border-radius:12px;padding:10px}
+.stat .k{font-size:.72rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em}.stat .v{font-size:1.05rem;font-weight:700;color:var(--forest);margin-top:2px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:430px;height:var(--nav-h);background:var(--paper-card);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);z-index:30;padding-bottom:env(safe-area-inset-bottom,0)}
+.nav button{border:0;background:transparent;color:var(--ink-faint);font-size:.68rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.nav button.active{color:var(--forest)}.nav .ico{font-size:1.1rem;line-height:1}
+.accordion details{border:1px solid var(--border);border-radius:12px;background:var(--paper-card);margin-bottom:8px;padding:0 12px}
+.accordion summary{cursor:pointer;font-weight:700;color:var(--forest);padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.accordion summary::-webkit-details-marker{display:none}.accordion summary::after{content:"+";color:var(--gold-deep);font-size:1.1rem}
+.accordion details[open] summary::after{content:"–"}.accordion .body{padding:0 0 12px;font-size:.88rem;color:var(--ink-soft);line-height:1.45}
+.callout{border-radius:12px;padding:12px;margin:10px 0;font-size:.85rem;line-height:1.4}
+.callout.info{background:var(--ok-bg);color:var(--ok)}.callout.warn{background:var(--warn-bg);color:var(--warn)}.callout.danger{background:var(--danger-bg);color:var(--danger)}
+.callout strong{display:block;margin-bottom:4px}
+.modal-bg{position:fixed;inset:0;background:rgba(18,40,32,.55);z-index:50;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}.modal{width:100%;max-width:430px;background:var(--paper);border-radius:18px 18px 0 0;padding:16px;max-height:85vh;overflow:auto}
+.modal h3{margin:0 0 10px;color:var(--forest)}
+.slider-row{margin:8px 0}.slider-row label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600}
+.slider-row input[type=range]{width:100%;accent-color:var(--forest)}
+.chart-wrap svg{width:100%;height:160px;display:block}
+.list-row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--paper-muted);font-size:.88rem}
+.list-row:last-child{border-bottom:0}
+.sources a{display:block;padding:8px 0;border-bottom:1px solid var(--paper-muted);text-decoration:none;color:var(--forest);font-size:.85rem}
+.sources a span{display:block;color:var(--ink-faint);font-size:.72rem}
+.hidden{display:none!important}.top-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.top-actions .btn{background:rgba(255,255,255,.12);color:var(--paper);border-color:rgba(255,255,255,.22)}
+.tip{border-left:3px solid var(--gold);padding-left:10px;margin-top:8px;font-size:.88rem;color:var(--ink-soft)}
+.timeline{display:flex;flex-direction:column;gap:0;margin:8px 0 4px;position:relative;padding-left:18px}
+.timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.tl-item{position:relative;padding:8px 0 8px 8px}
+.tl-item::before{content:"";position:absolute;left:-16px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--paper-muted);border:2px solid var(--border)}
+.tl-item.done::before{background:var(--forest);border-color:var(--forest)}
+.tl-item.current::before{background:var(--gold);border-color:var(--gold-deep);box-shadow:0 0 0 3px var(--gold-soft)}
+.tl-item .tl-title{font-weight:700;font-size:.88rem;color:var(--forest)}
+.tl-item.current .tl-title{color:var(--gold-deep)}
+.tl-item .tl-range{font-size:.72rem;color:var(--ink-faint)}
+.tl-item .tl-note{font-size:.78rem;color:var(--ink-soft);margin-top:2px}
+
+.donate-addr {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+  background: var(--paper-muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+  margin: 8px 0;
+}
+.qr-wrap { display: flex; justify-content: center; margin: 12px 0; }
+.qr-wrap svg { width: 196px; height: 196px; }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="row">
+      <div>
+        <h1>Lab Years</h1>
+        <p class="sub">Full life · black Labs · 8 weeks–senior</p>
+      </div>
+      <span class="chip gold" id="stageChip">—</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn small" type="button" id="editProfileBtn">Edit profile</button>
+      <button class="btn small" type="button" data-nav="timeline">Timeline</button>
+      <button class="btn small" type="button" data-nav="emergency">Emergency</button>
+    </div>
+  </header>
+  <div class="disclaimer-banner">Educational only — not a substitute for your veterinarian. Discuss diet, supplements, surgery timing, pain, and end-of-life decisions with a licensed vet.</div>
+
+  <section class="view active" id="view-home" data-view="home">
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="muted">Your Lab</div>
+          <div style="font-size:1.25rem;font-weight:800;color:var(--forest)" id="homeName">—</div>
+          <div class="muted" id="homeAge">Set birthdate in profile</div>
+        </div>
+        <div style="text-align:right">
+          <div class="chip" id="bcsChip">BCS —</div>
+          <div class="muted" id="homeWeight" style="margin-top:6px">— lb</div>
+        </div>
+      </div>
+      <div class="stat-grid" style="margin-top:12px">
+        <div class="stat"><div class="k">Checklist today</div><div class="v" id="homeCheckProg">0/0</div></div>
+        <div class="stat"><div class="k">Next vet</div><div class="v" id="homeNextVet" style="font-size:.95rem">None</div></div>
+      </div>
+      <div class="progress"><span id="homeCheckBar"></span></div>
+      <div class="tip" id="homeTip"></div>
+      <p style="margin:10px 0 0"><button class="btn small" type="button" data-nav="donate">Support Lab Years</button></p>
+    </div>
+    <div class="card">
+      <h2>Life at a glance</h2>
+      <div id="homeTimelineMini" class="timeline"></div>
+      <button class="btn block" type="button" data-nav="timeline" style="margin-top:8px">Open full timeline</button>
+    </div>
+    <div class="card">
+      <h2>Quick links</h2>
+      <div class="row" style="flex-wrap:wrap;gap:8px">
+        <button class="btn" type="button" data-nav="care">Stage care library</button>
+        <button class="btn" type="button" data-nav="risks">Breed risks</button>
+        <button class="btn" type="button" data-nav="track">Weight &amp; QoL</button>
+        <button class="btn danger" type="button" data-nav="emergency">Red flags</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Why lean matters (lifelong)</h2>
+      <p>Purina’s 14-year study of 48 Labs found lean-fed dogs had a median lifespan of <strong>13.0 vs 11.2 years</strong> (~1.8 years longer) and delayed chronic disease. Start lean habits in puppyhood.</p>
+      <p class="muted">Source: Purina Institute / Kealy et al., JAVMA 2002.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-checklist" data-view="checklist">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0">Daily checklist</h2>
+        <span class="muted" id="checkDate"></span>
+      </div>
+      <p class="muted" id="checkStageNote"></p>
+      <div class="progress"><span id="checkBar"></span></div>
+      <p class="muted" id="checkProgLabel">0 of 0 done · resets at midnight</p>
+      <div id="checkList"></div>
+      <div class="field" style="margin-top:12px">
+        <label for="customCheck">Add custom item</label>
+        <div class="row">
+          <input id="customCheck" type="text" placeholder="e.g. Nail trim" style="flex:1" />
+          <button class="btn primary" type="button" id="addCustomCheck">Add</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-care" data-view="care">
+    <div class="card">
+      <h2>Age-based care</h2>
+      <p class="muted">Six stages. Your dog’s current stage is gold-ringed. All stages stay readable for planning.</p>
+      <div class="tabs" id="careTabs"></div>
+      <div id="careContent" class="accordion"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-timeline" data-view="timeline">
+    <div class="card">
+      <h2>Life timeline</h2>
+      <p class="muted">Where your Lab is now across a typical lifespan. Tap a stage to open its care library.</p>
+      <div id="fullTimeline" class="timeline"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-risks" data-view="risks">
+    <div class="card">
+      <h2>Breed-specific risks</h2>
+      <p class="muted">Lab-aware watch list across the lifespan. Not a diagnosis — discuss screening with your vet/breeder.</p>
+      <div id="risksContent" class="accordion"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-vet" data-view="vet">
+    <div class="card">
+      <div class="row">
+        <h2 style="margin:0">Vet reminders</h2>
+        <button class="btn gold small" type="button" id="addReminderBtn">Add</button>
+      </div>
+      <p class="muted" id="vetCadenceNote"></p>
+      <div id="reminderList"></div>
+      <button class="btn block" type="button" id="reseedsRemindersBtn" style="margin-top:8px">Reset defaults for current stage</button>
+      <button class="btn block" type="button" id="notifyPermBtn" style="margin-top:8px">Enable browser notifications (optional)</button>
+      <p class="muted" id="notifyStatus"></p>
+    </div>
+  </section>
+
+  <section class="view" id="view-track" data-view="track">
+    <div class="card">
+      <h2>Weight &amp; BCS log</h2>
+      <div class="chart-wrap" id="weightChart"></div>
+      <div class="row">
+        <div class="field" style="flex:1;margin:0">
+          <label for="weightInput">Weight (lb)</label>
+          <input id="weightInput" type="number" step="0.1" min="1" />
+        </div>
+        <div class="field" style="flex:1;margin:0">
+          <label for="bcsInput">BCS (1–9)</label>
+          <select id="bcsInput">
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            <option value="4">4</option><option value="5" selected>5 · ideal</option>
+            <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn primary block" type="button" id="logWeightBtn" style="margin-top:8px">Log weight</button>
+      <p class="muted">Ideal adult BCS is 4–5/9 (WSAVA). Growing Labs: feed for lean growth, not max size.</p>
+    </div>
+    <div class="card" id="qolCard">
+      <h2>HHHHHMM quality of life</h2>
+      <p class="muted">Dr. Alice Villalobos’ scale (most useful in senior years). Score each 0–10. Totals ≥35 often described as acceptable QoL; breathing trouble and uncontrolled pain outweigh other scores.</p>
+      <div id="qolSliders"></div>
+      <div class="row" style="margin-top:8px">
+        <strong id="qolTotal">Total: 0</strong>
+        <span class="chip" id="qolChip">—</span>
+      </div>
+      <button class="btn primary block" type="button" id="saveQolBtn" style="margin-top:8px">Save today’s score</button>
+      <div id="qolHistory" class="muted" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-emergency" data-view="emergency">
+    <div class="card">
+      <div class="callout danger">
+        <strong>Go to emergency care now</strong>
+        Non-productive retching, distended hard abdomen, sudden collapse, pale/white gums, labored breathing, or inability to stand — especially in a deep-chested Lab — can signal GDV (bloat), internal bleeding, or other critical disease. Call your ER while someone drives.
+      </div>
+      <ul>
+        <li>GDV/bloat: unproductive retching, restlessness, swollen belly, drooling — surgical emergency. Ask your vet about prophylactic gastropexy for at-risk dogs.</li>
+        <li>Collapse or extreme weakness with pale gums — possible bleed (e.g., hemangiosarcoma) or shock.</li>
+        <li>EIC-like collapse after intense exercise (wobbly rear, alert dog) — stop exercise, cool, call vet; DNA test exists for Labs.</li>
+        <li>Blue/gray gums or severe respiratory distress.</li>
+        <li>Seizure lasting &gt;3–5 minutes or clustered seizures.</li>
+        <li>Known toxin ingestion (xylitol, grapes, antifreeze, chocolate, etc.).</li>
+        <li>Puppies: profound lethargy, repeated vomiting/diarrhea (parvo risk until vaccines complete).</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="view" id="view-donate" data-view="donate">
+    <div class="card" id="donateCard">
+      <h2>Support Lab Years</h2>
+      <p>If this guide helps you care for your Lab, you can send a Bitcoin donation. There is no account or payment processor — just a direct wallet address.</p>
+      <p class="donate-addr" id="btcAddr">34v3TUrNHp2GAFdogowXhhpV9adgC8zniy</p>
+      <div class="row" style="flex-wrap:wrap;gap:8px;margin-bottom:8px">
+        <button class="btn primary" type="button" id="copyBtcBtn">Copy address</button>
+        <a class="btn gold" href="bitcoin:34v3TUrNHp2GAFdogowXhhpV9adgC8zniy">Open in Bitcoin wallet</a>
+      </div>
+      <p class="muted" id="copyBtcStatus"></p>
+      <div class="qr-wrap" role="img" aria-label="QR code for bitcoin:34v3TUrNHp2GAFdogowXhhpV9adgC8zniy">
+        <svg xmlns="http://www.w3.org/2000/svg" width="198" height="198" viewBox="0 0 198 198" class="segno"><g transform="scale(6)"><path fill="#fffbf4" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#1b3a2f" d="M2 2.5h7m2 0h1m2 0h1m1 0h1m3 0h2m2 0h7m-29 1h1m5 0h1m6 0h1m1 0h1m1 0h2m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m3 0h2m1 0h4m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m5 0h5m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h4m1 0h3m1 0h3m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-20 1h4m2 0h1m1 0h2m-19 1h1m2 0h1m1 0h2m1 0h7m1 0h1m4 0h1m1 0h1m-24 1h1m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h1m1 0h2m-29 1h8m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m-28 1h1m6 0h1m3 0h5m2 0h1m2 0h1m4 0h2m-27 1h1m1 0h1m1 0h6m2 0h1m2 0h2m2 0h4m3 0h2m-29 1h1m1 0h3m2 0h2m4 0h1m6 0h1m1 0h2m1 0h2m-26 1h2m2 0h5m2 0h3m6 0h3m1 0h4m-28 1h1m1 0h1m4 0h2m1 0h3m1 0h1m1 0h2m-19 1h2m1 0h1m2 0h2m2 0h2m3 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h2m5 0h2m4 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m-29 1h1m4 0h2m2 0h3m2 0h1m1 0h2m2 0h1m1 0h1m1 0h5m-27 1h3m3 0h1m1 0h2m2 0h1m2 0h2m2 0h1m3 0h1m1 0h1m-28 1h1m5 0h2m4 0h3m2 0h1m2 0h5m1 0h1m1 0h1m-21 1h1m1 0h1m3 0h3m1 0h1m1 0h1m3 0h1m1 0h3m-29 1h7m2 0h2m1 0h3m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m4 0h1m3 0h5m-29 1h1m1 0h3m1 0h1m4 0h1m2 0h1m2 0h1m2 0h6m-26 1h1m1 0h3m1 0h1m1 0h1m4 0h1m8 0h1m1 0h1m1 0h2m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h3m1 0h1m1 0h3m1 0h1m1 0h1m-29 1h1m5 0h1m6 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m-28 1h7m1 0h4m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1"/></g></svg>
+      </div>
+      <p class="muted">Scan the QR code with a Bitcoin wallet, or copy the address above. Double-check the address before sending.</p>
+    </div>
+  </section>
+
+  <section class="view" id="view-more" data-view="more">
+    <div class="card">
+      <h2>Profile &amp; data</h2>
+      <button class="btn block" type="button" id="editProfileBtn2">Edit dog profile</button>
+      <button class="btn block" type="button" id="exportBtn" style="margin-top:8px">Export JSON backup</button>
+      <button class="btn block" type="button" id="importBtn" style="margin-top:8px">Import JSON backup</button>
+      <input type="file" id="importFile" accept="application/json,.json" class="hidden" />
+      <button class="btn danger block" type="button" id="resetBtn" style="margin-top:8px">Reset all local data</button>
+    </div>
+    <div class="card">
+      <h2>About Lab Years Full Life</h2>
+      <p>Expanded companion covering black Labs from puppyhood through senior years: nutrition, exercise, training, socialization, health milestones, vet cadence, and breed risks — grounded in AAHA, WSAVA, AVSAB, OFA, UC Davis, AKC, Merck, Purina, and VOHC sources.</p>
+      <div class="callout warn"><strong>Disclaimer</strong> This app is educational only. It is not a diagnosis, treatment plan, or substitute for veterinary care.</div>
+    </div>
+
+    <div class="card">
+      <h2>Support Lab Years</h2>
+      <p>Optional Bitcoin donation to support this care guide.</p>
+      <button class="btn gold block" type="button" data-nav="donate">Donate with Bitcoin</button>
+    </div>
+    <div class="card sources">
+      <h2>Sources</h2>
+      <div id="sourcesList"></div>
+    </div>
+  </section>
+
+  <nav class="nav" aria-label="Primary">
+    <button type="button" class="active" data-nav="home"><span class="ico">⌂</span>Home</button>
+    <button type="button" data-nav="checklist"><span class="ico">☑</span>Daily</button>
+    <button type="button" data-nav="care"><span class="ico">📖</span>Care</button>
+    <button type="button" data-nav="vet"><span class="ico">🩺</span>Vet</button>
+    <button type="button" data-nav="more"><span class="ico">···</span>More</button>
+  </nav>
+</div>
+
+<div class="modal-bg" id="profileModal">
+  <div class="modal" role="dialog" aria-labelledby="profileTitle">
+    <h3 id="profileTitle">Dog profile</h3>
+    <div class="field"><label for="pName">Name</label><input id="pName" type="text" maxlength="40" /></div>
+    <div class="field"><label for="pDob">Birthdate</label><input id="pDob" type="date" /></div>
+    <div class="field"><label for="pWeight">Current weight (lb)</label><input id="pWeight" type="number" step="0.1" min="1" /></div>
+    <div class="field"><label for="pBcs">Body condition score (1–9)</label>
+      <select id="pBcs">
+        <option value="1">1 · emaciated</option><option value="2">2</option><option value="3">3</option>
+        <option value="4">4 · ideal lean</option><option value="5">5 · ideal</option>
+        <option value="6">6 · overweight</option><option value="7">7</option><option value="8">8</option><option value="9">9 · obese</option>
+      </select>
+    </div>
+    <div class="field"><label for="pClinic">Clinic name (optional)</label><input id="pClinic" type="text" /></div>
+    <div class="row">
+      <button class="btn" type="button" id="closeProfile">Cancel</button>
+      <button class="btn primary" type="button" id="saveProfile">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="reminderModal">
+  <div class="modal" role="dialog">
+    <h3 id="reminderTitle">Add reminder</h3>
+    <input type="hidden" id="rId" />
+    <div class="field"><label for="rTitle">Title</label><input id="rTitle" type="text" placeholder="Wellness exam" /></div>
+    <div class="field"><label for="rType">Type</label>
+      <select id="rType">
+        <option>Wellness exam</option><option>Vaccine booster</option><option>Rabies</option>
+        <option>Deworming</option><option>Vaccines</option><option>Dental</option>
+        <option>Bloodwork / UA</option><option>Thyroid (T4)</option><option>Blood pressure</option>
+        <option>Heartworm test</option><option>Heartworm / flea-tick preventive</option>
+        <option>Fecal</option><option>OFA / genetic screening</option><option>Custom</option>
+      </select>
+    </div>
+    <div class="field"><label for="rLast">Last done</label><input id="rLast" type="date" /></div>
+    <div class="field"><label for="rInterval">Interval</label>
+      <select id="rInterval">
+        <option value="0.75">~3 weeks (0.75 mo)</option>
+        <option value="1">1 month</option><option value="3">3 months</option>
+        <option value="6">6 months</option><option value="12" selected>12 months</option>
+      </select>
+    </div>
+    <div class="row">
+      <button class="btn danger" type="button" id="deleteReminder" style="display:none">Delete</button>
+      <div class="row" style="margin-left:auto;gap:8px">
+        <button class="btn" type="button" id="closeReminder">Cancel</button>
+        <button class="btn primary" type="button" id="saveReminder">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var STORAGE_KEY = "labYearsFullLife.v1";
+
+  var BTC_ADDR = "34v3TUrNHp2GAFdogowXhhpV9adgC8zniy";
+  function copyBtcAddress() {
+    var status = document.getElementById("copyBtcStatus");
+    var btn = document.getElementById("copyBtcBtn");
+    var oldLabel = btn ? btn.textContent : "Copy address";
+    function ok() {
+      if (status) status.textContent = "Address copied.";
+      if (btn) {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = oldLabel; }, 1600);
+      }
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = BTC_ADDR;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var success = false;
+      try { success = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (success) ok();
+      else if (status) status.textContent = "Copy failed — select the address and copy it manually.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(BTC_ADDR).then(ok).catch(fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  var STAGES = [
+    { id: "puppy", label: "Puppy", short: "Puppy", range: "8 wk–1 yr", minMo: 0, maxMo: 12 },
+    { id: "adolescent", label: "Adolescent", short: "Teen", range: "1–2 yr", minMo: 12, maxMo: 24 },
+    { id: "youngAdult", label: "Young adult", short: "Young", range: "2–4 yr", minMo: 24, maxMo: 48 },
+    { id: "adult", label: "Adult", short: "Adult", range: "4–7 yr", minMo: 48, maxMo: 84 },
+    { id: "transition", label: "Transition", short: "Trans.", range: "~7 yr", minMo: 84, maxMo: 96 },
+    { id: "senior", label: "Senior", short: "Senior", range: "8–12+ yr", minMo: 96, maxMo: 999 }
+  ];
+
+  var SOURCES = [
+    { title: "2022 AAHA Canine Vaccination Guidelines", site: "AAHA", href: "https://www.aaha.org/resources/2022-aaha-canine-vaccination-guidelines/" },
+    { title: "AAHA core/noncore vaccine schedules (DHPP, rabies)", site: "AAHA PDF", href: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2022-aaha-canine-vaccination-guidelines/resources/2022-aaha-core-and-noncore-vaccines-for-dogs.pdf" },
+    { title: "2019 AAHA Canine Life Stage Guidelines", site: "AAHA", href: "https://www.aaha.org/resources/life-stage-canine-2019/" },
+    { title: "2023 AAHA Senior Care Guidelines", site: "AAHA", href: "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/" },
+    { title: "AVSAB Position Statement on Puppy Socialization", site: "AVSAB", href: "https://avsab.org/wp-content/uploads/2024/12/Puppy-Socialization-Position-Statement-FINAL.pdf" },
+    { title: "UC Davis — puppy socialization (critical ~3–14 weeks)", site: "UC Davis SVM", href: "https://healthtopics.vetmed.ucdavis.edu/health-topics/canine/puppy-socialization" },
+    { title: "UC Davis / PLOS One — Labrador vs Golden neutering effects", site: "PLOS One", href: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0102241" },
+    { title: "UC Davis news — neutering effects Labs vs Goldens", site: "UC Davis", href: "https://www.ucdavis.edu/news/neutering-health-effects-more-severe-golden-retrievers-labradors" },
+    { title: "WSAVA Global Nutrition Guidelines & toolkit", site: "WSAVA", href: "https://wsava.org/global-guidelines/global-nutrition-guidelines/" },
+    { title: "Purina Institute — developmental orthopedic / large-breed growth", site: "Purina Institute", href: "https://www.purinainstitute.com/centresquare/therapeutic-nutrition/developmental-orthopedic-conditions" },
+    { title: "Purina 14-year Life Span Study (Labs)", site: "Purina Institute", href: "https://www.purinainstitute.com/science-of-nutrition/extending-healthy-life/life-span-study-in-dogs" },
+    { title: "AKC — caring for large-breed puppies (growth plates, diet)", site: "AKC", href: "https://www.akc.org/expert-advice/puppy-information/how-to-care-for-your-large-breed-dog/" },
+    { title: "OFA — hip/elbow dysplasia & CHIC", site: "OFA", href: "https://ofa.org/" },
+    { title: "OFA CAER eye registry", site: "OFA", href: "https://ofa.org/diseases/eye-certification/" },
+    { title: "Cornell — GDV / bloat & gastropexy", site: "Cornell University", href: "https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-topics/gastric-dilatation-volvulus-gdv-or-bloat" },
+    { title: "POMC mutation & Labrador appetite (Raffan et al.)", site: "Cell Metabolism", href: "https://www.cell.com/cell-metabolism/fulltext/S1550-4131(16)30163-2" },
+    { title: "VOHC Accepted Products for Dogs", site: "VOHC", href: "https://vohc.org/accepted-products/" },
+    { title: "HHHHHMM Quality-of-Life Scale (Villalobos)", site: "MSD Vet Manual", href: "https://www.msdvetmanual.com/multimedia/table/hhhhhmm-quality-of-life-scale" },
+    { title: "Merck Vet Manual — laryngeal / neuromuscular disorders", site: "Merck", href: "https://www.merckvetmanual.com/nervous-system/diseases-of-the-peripheral-nerves-and-neuromuscular-junction/degenerative-disorders-of-the-peripheral-nerves-and-neuromuscular-junction-in-animals" },
+    { title: "Labrador Retriever Club — health testing (EIC, eyes)", site: "LRC", href: "https://thelabradorclub.com/health-issues/" }
+  ];
+
+  var TIPS = {
+    puppy: "Prioritize large-breed puppy food (controlled calcium), short free-play exercise, and safe socialization before vaccines are finished (AVSAB).",
+    adolescent: "Expect training regression and huge appetite — keep portions measured and growth-plate–safe exercise until ~18–24 months.",
+    youngAdult: "Finish OFA hips/elbows at ≥24 months, keep lean, and discuss spay/neuter timing with your vet using Lab-specific data.",
+    adult: "Measure meals, treat budget ≤10% of calories, and protect joints — lean Labs lived ~1.8 years longer in the Purina study.",
+    transition: "Shift wellness toward every 6 months; favor swimming and shorter walks; aspirate new lumps.",
+    senior: "Comfort, traction, protein to protect muscle, watch GOLPP voice changes, and track good vs bad days."
+  };
+
+  var CARE = {
+    puppy: [
+      { title: "Nutrition", html: "<p>Feed a complete <strong>large-breed puppy</strong> diet (AAFCO growth / large-breed growth). These formulas are typically less energy-dense with controlled calcium — excess calcium and rapid growth raise developmental orthopedic risk (Purina Institute, AKC). Do <strong>not</strong> add calcium supplements to a balanced puppy food.</p><ul><li>3–4 measured meals/day for young puppies; often 3 meals until ~6 months, then often 2.</li><li>Keep a lean BCS — genetics set final size; overfeeding only speeds growth and joint risk.</li><li>Switch toward adult food around skeletal maturity discussion with your vet (often ~12–18+ months for Labs, sometimes later) — not at an arbitrary birthday alone.</li></ul>" },
+      { title: "Exercise (growth plates)", html: "<p>Lab growth plates may remain open until roughly <strong>16–24 months</strong>. Prefer self-regulated play with well-mannered dogs and short leash walks. Avoid forced repetitive running/jogging on hard surfaces, endless ball retrieves with hard stops, and high-impact sports until plates close (AKC / large-breed guidance).</p><p>A common rule of thumb some trainers use is ~5 minutes of structured walking per month of age, twice daily — treat as a starting heuristic, not a law; watch fatigue and let the puppy rest.</p>" },
+      { title: "Socialization", html: "<p>Critical socialization is roughly the <strong>first 3 months</strong> (AVSAB); many clinicians also cite a sensitive window about <strong>3–14 weeks</strong> (UC Davis). Incomplete socialization raises lifelong fear/aggression risk — a leading cause of shelter relinquishment.</p><div class='callout info'><strong>AVSAB</strong>Puppies can often start socialization classes at 7–8 weeks after at least one vaccine ≥7 days prior and first deworming — before the series is finished — in well-run, vaccine-aware classes.</div><p>Prioritize positive, brief exposures: people, surfaces, sounds, handling, car rides. Never flood with fear.</p>" },
+      { title: "Training", html: "<p>Use positive reinforcement (food, play, praise). Start name response, sit, crate/mat, potty routine, and gentle husbandry (ears, paws, mouth). Keep sessions short (3–5 minutes). Avoid harsh corrections that create fear during the imprint period.</p>" },
+      { title: "Health milestones & vaccines", html: "<p>Per <strong>2022 AAHA</strong> canine vaccination guidelines: for puppies ≤16 weeks, give at least <strong>3 doses of DHPP</strong> (distemper, adenovirus, parvovirus ± parainfluenza) between 6–16 weeks, 2–4 weeks apart; then a booster within 1 year, then typically every 3 years. <strong>Rabies</strong> follows local law; products are generally labeled from 3 months with a 1-year booster after the first dose.</p><ul><li>Deworming schedule per vet (common at puppy visits).</li><li>Microchip at a convenient visit.</li><li>Start heartworm/flea-tick prevention when your vet advises for your region.</li><li>Fecal checks as directed.</li></ul>" },
+      { title: "Vet schedule", html: "<p>Expect wellness visits roughly <strong>every 3–4 weeks until ~16 weeks</strong> for vaccines and growth checks, then as your clinic schedules. Bring weight log and questions about ears, stools, and socialization.</p>" },
+      { title: "Spay/neuter timing (discuss)", html: "<p>UC Davis research on Labs found neutering before 6 months roughly <strong>doubled</strong> the rate of having one or more joint disorders vs intact Labs (~5% → ~10%). Cancer associations differed by breed (Goldens showed stronger cancer signals than Labs). Timing is individual — sex, sports goals, intact management, and your vet’s guidance matter. Do not decide from an app alone.</p>" }
+    ],
+    adolescent: [
+      { title: "Nutrition", html: "<p>Still growing — many Labs remain on large-breed growth diets into mid-adolescence. Measure every meal; adolescents are vacuum cleaners. Keep treats ≤10% of daily calories. Recheck BCS every 2 weeks; a soft waist now prevents adult obesity (POMC predisposition is common in Labs).</p>" },
+      { title: "Exercise", html: "<p>Increase duration gradually but continue to limit forced repetitive impact until growth plates close (~18–24 months for many Labs). Swimming is excellent. Mix sniffy walks with short training games. Watch for EIC signs during intense retrieving (see Breed risks).</p>" },
+      { title: "Training", html: "<p>Expect adolescent “regression”: selective hearing, chewing, leash manners slipping. Stay consistent with positive reinforcement; raise criteria slowly. Impulse-control games (leave it, settle) pay off for life. Consider a force-free adolescent manners class.</p>" },
+      { title: "Socialization maintenance", html: "<p>The primary window has closed, but continue varied positive experiences so sociability sticks. Avoid rehearsing reactive patterns; seek behavior help early if fear or aggression appears.</p>" },
+      { title: "Health milestones", html: "<p>Finish puppy vaccine series boosters as scheduled. Discuss adult dental habits now (daily brushing, VOHC products). Ask about fecal, heartworm testing cadence. Begin thinking ahead to OFA hips/elbows at ≥24 months and CAER eye exams.</p>" },
+      { title: "Vet schedule", html: "<p>At least annual wellness after the puppy series, sooner if growth or behavior concerns. Keep preventives year-round where recommended.</p>" }
+    ],
+    youngAdult: [
+      { title: "Nutrition", html: "<p>Transition to adult maintenance food when your vet agrees skeletal growth is adequate. Two measured meals/day. After spay/neuter, many dogs need fewer calories — drop portions proactively and recheck weight in 2–4 weeks.</p>" },
+      { title: "Exercise", html: "<p>Build fitness for adult life: hiking, swimming, structured retrieve with warm-ups. Introduce sports carefully once plates are closed. Still avoid weekend-warrior overuse that spikes CCL risk.</p>" },
+      { title: "Training", html: "<p>Solidify reliability off-leash where legal/safe, advanced cues, and enrichment (nosework, puzzles). Food motivation is a training asset — use ration kibble, not endless extras.</p>" },
+      { title: "Health milestones (OFA & eyes)", html: "<p><strong>OFA hip and elbow</strong> evaluations for breeding stock are typically at <strong>24 months</strong> or older. Companion Labs still benefit from discussing radiographic screening if limp or family history exists.</p><p><strong>CAER</strong> eye exams by a board-certified ophthalmologist screen for PRA, cataracts, retinal dysplasia, and more; breeding programs often exam annually. DNA tests (PRA, EIC, etc.) complement — they do not replace exams.</p>" },
+      { title: "Spay/neuter & gastropexy talk", html: "<p>If not yet altered, revisit timing with Lab-specific UC Davis data in mind. For deep-chested dogs, ask about <strong>prophylactic gastropexy</strong> (often combined with abdominal surgery) to reduce GDV twist risk (Cornell).</p>" },
+      { title: "Vet schedule", html: "<p>Annual wellness for healthy young adults: exam, weight/BCS, dental check, heartworm/fecal/tick testing as lifestyle dictates, vaccine boosters per AAHA intervals.</p>" }
+    ],
+    adult: [
+      { title: "Nutrition", html: "<p>Complete adult diet, measured meals. WSAVA charts are starting points; adjust to BCS 4–5/9. ~1 in 4 Labs carry a <strong>POMC</strong> deletion linked to stronger food drive — biology, not bad manners. Treats/extras ≤10% of calories.</p>" },
+      { title: "Exercise", html: "<p>Two solid outings most days (~60–90+ minutes total depending on fitness) plus sniffing. Swim often; dry ears after. Mix fetch with walks — marathon hard-surface retrieves load stifles.</p>" },
+      { title: "Training & enrichment", html: "<p>Puzzle feeders, scent work, short trick sessions. Rotate toys. Use daily ration for enrichment so calories stay honest.</p>" },
+      { title: "Joints, coat, dental", html: "<p>Hip/elbow dysplasia and CCL tears are Lab-common — stay lean, warm up, discuss EPA/DHA with your vet. Double coat: deshed, never shave. Brush teeth daily (VOHC); annual dental exams.</p>" },
+      { title: "Vet schedule", html: "<p>Annual wellness for healthy adults. Track weight trends; earlier visits for ear infections, limps, or GI changes.</p>" }
+    ],
+    transition: [
+      { title: "What changes ~7", html: "<p>Metabolism may slow; early arthritis stiffness after rest; lipomas common (aspirate new lumps). AAHA: senior ≈ last 25% of expected lifespan; Labs often enter that later, but clinics frequently start senior-style screening near 7.</p>" },
+      { title: "Vet checkups", html: "<p>Move toward <strong>every 6 months</strong>. AAHA 2023 senior diagnostics for dogs: CBC/chem/UA every 6–12 mo; T4 and blood pressure recommended annually.</p>" },
+      { title: "Supplements — honest evidence", html: "<ul><li>Marine omega-3 (EPA/DHA): better-supported OA adjunct; vet dose.</li><li>Glucosamine/chondroitin: mixed/weak pain evidence.</li><li>Never human NSAIDs.</li></ul>" },
+      { title: "Low-impact exercise", html: "<p>Swim, shorter more frequent walks, underwater treadmill. Cut slick-floor retrieves.</p>" }
+    ],
+    senior: [
+      { title: "Comfort & mobility", html: "<p>Orthopedic beds, warmth, nonslip rugs. Help ’Em Up–style harnesses, ramps, toe grips, nail care.</p>" },
+      { title: "Diet", html: "<p>Maintain high-quality protein unless vet restricts for kidney disease. Recalculate calories as activity falls; watch muscle (MCS), not just the scale.</p>" },
+      { title: "Conditions to watch", html: "<p><strong>GOLPP</strong> (voice change, stridor, rear weakness), hemangiosarcoma (sudden collapse/pale gums), hypothyroidism, cognitive dysfunction. Use Track → HHHHHMM and good/bad day notes.</p>" },
+      { title: "Vet schedule", html: "<p>Semiannual wellness with senior labs as recommended. Pain is not “just old age.”</p>" }
+    ]
+  };
+
+  var RISKS = [
+    { title: "Hip & elbow dysplasia", html: "<p>Developmental joint diseases common in Labs. Lean growth, sensible puppy exercise, and OFA screening at ≥24 months for breeding dogs help. Adult management: weight control, low-impact exercise, vet pain plans.</p>" },
+    { title: "CCL (craniate cruciate) tears", html: "<p>Labs are overrepresented. Obesity, conditioning gaps, and sudden twisting raise risk. Watch rear limb limp; early vet evaluation matters.</p>" },
+    { title: "Bloat / GDV", html: "<p>Deep-chested dogs can develop gastric dilatation-volvulus — a surgical emergency. Signs: non-productive retching, distended belly, restlessness, drooling, collapse. Discuss prophylactic gastropexy; feed multiple smaller meals; limit vigorous activity around meals (Cornell).</p>" },
+    { title: "Ear infections (otitis)", html: "<p>Floppy ears + swimming = moisture. Dry ears after water; watch odor, head shaking, scratching. Chronic cases need vet workups, not endless OTC drops alone.</p>" },
+    { title: "Eye conditions (PRA, cataracts, retinal dysplasia)", html: "<p>Screen with CAER exams by ACVO ophthalmologists; DNA tests for some PRA forms exist. Report night vision loss, cloudiness, or bumping into objects promptly.</p>" },
+    { title: "Obesity & POMC gene", html: "<p>~25% of Labs carry a POMC deletion tied to higher food motivation and weight (Raffan et al.). Measure food, use puzzles, keep BCS 4–5/9. Lean Labs lived ~1.8 years longer (Purina study).</p>" },
+    { title: "Exercise-induced collapse (EIC)", html: "<p>Inherited DNM1-related syndrome in Labs: wobbly rear gait or collapse after 5–20 minutes of intense exercise; dogs often remain alert. DNA test available; stop intense work during episodes and cool the dog; talk to your vet. Important for field/sport lines.</p>" }
+  ];
+
+  function baseChecks(stageId) {
+    var common = [
+      { id: "meal_am", label: "Morning meal measured" },
+      { id: "meal_pm", label: "Evening meal measured (no free-feeding)" },
+      { id: "treats", label: "Treats/extras within ≤10% calorie budget" },
+      { id: "teeth", label: "Teeth brushed or gum wipe (dog toothpaste)" },
+      { id: "enrich", label: "Training or puzzle/enrichment (5–10 min)" }
+    ];
+    var by = {
+      puppy: [
+        { id: "meals3", label: "All puppy meals measured (3–4× as directed)" },
+        { id: "potty", label: "Potty/crate routine logged" },
+        { id: "social", label: "Positive socialization exposure logged (people/sounds/surfaces)" },
+        { id: "play", label: "Short free-play / gentle walk (no forced hard runs)" },
+        { id: "ears", label: "Ears checked / dried if water play" },
+        { id: "chew", label: "Safe chew provided; puppy-proof scan" }
+      ],
+      adolescent: [
+        { id: "walk1", label: "Walk #1 (growth-plate–sensible)" },
+        { id: "walk2", label: "Walk #2 / swim / play" },
+        { id: "train", label: "Impulse-control or manners practice" },
+        { id: "ears", label: "Ear check after water" },
+        { id: "chew", label: "Appropriate chew / destroy toys available" }
+      ],
+      youngAdult: [
+        { id: "walk1", label: "Walk #1 (~25–40 min)" },
+        { id: "walk2", label: "Walk #2, swim, or sport practice" },
+        { id: "ears", label: "Ear check / dry after swim" },
+        { id: "omega", label: "Supplements given if prescribed" }
+      ],
+      adult: [
+        { id: "walk1", label: "Walk #1 (~25–40 min)" },
+        { id: "walk2", label: "Walk #2, swim, or play" },
+        { id: "ears", label: "Ear check / dry after swim or bath" },
+        { id: "omega", label: "Joint supplement / omega-3 if prescribed" },
+        { id: "mobility", label: "Mobility note (normal / stiff / limp)" }
+      ],
+      transition: [
+        { id: "walk1", label: "Low-impact walk #1" },
+        { id: "walk2", label: "Walk #2 or swim" },
+        { id: "ears", label: "Ear check after water" },
+        { id: "omega", label: "Omega-3 / meds as prescribed" },
+        { id: "mobility", label: "Mobility note (normal / stiff on rise / limp)" },
+        { id: "lumps", label: "Quick lump/skin check this week (mark calendar)" }
+      ],
+      senior: [
+        { id: "walk1", label: "Gentle walk #1" },
+        { id: "walk2", label: "Second short outing or swim" },
+        { id: "ears", label: "Ear / hygiene check" },
+        { id: "omega", label: "Meds / supplements given" },
+        { id: "mobility", label: "Mobility note + bedding/nonslip check" },
+        { id: "qol_day", label: "Mark good day vs bad day" }
+      ]
+    };
+    if (stageId === "puppy") return by.puppy.concat(common.filter(function(c){return c.id==="teeth"||c.id==="enrich"||c.id==="treats";}));
+    return common.concat(by[stageId] || by.adult);
+  }
+
+  var QOL_KEYS = [
+    { id: "hurt", label: "Hurt — pain controlled? Breathing OK?" },
+    { id: "hunger", label: "Hunger — eating enough?" },
+    { id: "hydration", label: "Hydration — drinking enough?" },
+    { id: "hygiene", label: "Hygiene — kept clean?" },
+    { id: "happiness", label: "Happiness — joy / engagement?" },
+    { id: "mobility", label: "Mobility — up & moving (with help OK)?" },
+    { id: "more", label: "More good days than bad" }
+  ];
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+  }
+  function pad(n){ return n<10 ? "0"+n : String(n); }
+
+  function defaultState() {
+    // ~4 month demo puppy as of 2026-11-09 → birth ~2026-07-09
+    return {
+      profile: { name: "Pepper", dob: "2026-07-09", weight: 28, bcs: 5, clinic: "" },
+      checklistCustom: [],
+      checklistByDate: {},
+      weights: [{ date: todayStr(), weight: 28, bcs: 5 }],
+      reminders: [],
+      qol: [],
+      seededRemindersFor: null
+    };
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      var data = JSON.parse(raw);
+      var base = defaultState();
+      return Object.assign(base, data, { profile: Object.assign(base.profile, data.profile || {}) });
+    } catch (e) { return defaultState(); }
+  }
+  function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  var state = load();
+
+  function ageInfo(dob) {
+    if (!dob) return null;
+    var b = new Date(dob + "T00:00:00");
+    if (isNaN(b.getTime())) return null;
+    var now = new Date();
+    var months = (now.getFullYear()-b.getFullYear())*12 + (now.getMonth()-b.getMonth());
+    if (now.getDate() < b.getDate()) months--;
+    if (months < 0) months = 0;
+    var years = Math.floor(months/12);
+    var rem = months % 12;
+    var weeks = Math.floor((now - b)/(7*86400000));
+    return { months: months, years: years, rem: rem, weeks: weeks, label: months < 12 ? (weeks + " wk / " + months + " mo") : (years + "y " + rem + "m") };
+  }
+
+  function lifeStage(dob) {
+    var a = ageInfo(dob);
+    if (!a) return Object.assign({}, STAGES[0], { ageLabel: "—", months: 0 });
+    var stage = STAGES[0];
+    for (var i=0;i<STAGES.length;i++) {
+      if (a.months >= STAGES[i].minMo && a.months < STAGES[i].maxMo) { stage = STAGES[i]; break; }
+      if (i === STAGES.length-1) stage = STAGES[i];
+    }
+    return Object.assign({}, stage, { ageLabel: a.label, months: a.months });
+  }
+
+  function bcsLabel(bcs) {
+    bcs = Number(bcs);
+    if (bcs <= 3) return { text: "BCS "+bcs+"/9 · underweight", cls: "warn" };
+    if (bcs <= 5) return { text: "BCS "+bcs+"/9 · ideal", cls: "ok" };
+    if (bcs <= 7) return { text: "BCS "+bcs+"/9 · overweight", cls: "warn" };
+    return { text: "BCS "+bcs+"/9 · obese", cls: "danger" };
+  }
+
+  function addMonths(dateStr, months) {
+    var d = new Date(dateStr + "T00:00:00");
+    var whole = Math.floor(Number(months));
+    var frac = Number(months) - whole;
+    d.setMonth(d.getMonth() + whole);
+    if (frac) d.setDate(d.getDate() + Math.round(frac * 30));
+    return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  }
+  function daysBetween(a,b){
+    return Math.round((new Date(b+"T00:00:00") - new Date(a+"T00:00:00"))/86400000);
+  }
+  function reminderDue(r){
+    var due = addMonths(r.lastDone || todayStr(), r.intervalMonths || 12);
+    var days = daysBetween(todayStr(), due);
+    return { due: due, days: days, overdue: days < 0, soon: days >= 0 && days <= 14 };
+  }
+
+  function defaultReminders(stageId) {
+    var t = todayStr();
+    function rem(title, type, months) {
+      return { id: "r_"+Math.random().toString(36).slice(2,9), title: title, type: type, lastDone: t, intervalMonths: months };
+    }
+    if (stageId === "puppy") {
+      return [
+        rem("DHPP booster (puppy series)", "Vaccine booster", 0.75),
+        rem("Rabies (per local law / label)", "Rabies", 3),
+        rem("Deworming as directed", "Deworming", 1),
+        rem("Fecal check", "Fecal", 1),
+        rem("Heartworm / flea-tick start", "Heartworm / flea-tick preventive", 1),
+        rem("Puppy wellness / weight check", "Wellness exam", 0.75)
+      ];
+    }
+    if (stageId === "adolescent") {
+      return [
+        rem("Annual wellness", "Wellness exam", 12),
+        rem("DHPP booster (within 1 yr of series)", "Vaccines", 12),
+        rem("Heartworm test", "Heartworm test", 12),
+        rem("Heartworm / flea-tick preventive", "Heartworm / flea-tick preventive", 1),
+        rem("Fecal", "Fecal", 6)
+      ];
+    }
+    if (stageId === "youngAdult") {
+      return [
+        rem("Annual wellness", "Wellness exam", 12),
+        rem("Heartworm / flea-tick preventive", "Heartworm / flea-tick preventive", 1),
+        rem("Heartworm test", "Heartworm test", 12),
+        rem("Dental exam", "Dental", 12),
+        rem("OFA hips/elbows (≥24 mo) if breeding/screening", "OFA / genetic screening", 24),
+        rem("CAER eye exam", "OFA / genetic screening", 12)
+      ];
+    }
+    if (stageId === "adult") {
+      return [
+        rem("Annual wellness", "Wellness exam", 12),
+        rem("Dental exam", "Dental", 12),
+        rem("Heartworm test", "Heartworm test", 12),
+        rem("Heartworm / flea-tick preventive", "Heartworm / flea-tick preventive", 1),
+        rem("Fecal", "Fecal", 12)
+      ];
+    }
+    // transition + senior
+    return [
+      rem("Wellness exam (semiannual)", "Wellness exam", 6),
+      rem("CBC / chemistry / UA", "Bloodwork / UA", 6),
+      rem("Thyroid (T4)", "Thyroid (T4)", 12),
+      rem("Blood pressure", "Blood pressure", 12),
+      rem("Dental exam", "Dental", 12),
+      rem("Heartworm test", "Heartworm test", 12),
+      rem("Heartworm / flea-tick preventive", "Heartworm / flea-tick preventive", 1)
+    ];
+  }
+
+  function ensureReminders(force) {
+    var stage = lifeStage(state.profile.dob);
+    if (force || state.seededRemindersFor !== stage.id || !state.reminders.length) {
+      state.reminders = defaultReminders(stage.id);
+      state.seededRemindersFor = stage.id;
+      save();
+    }
+  }
+
+  function checklistItems() {
+    var stage = lifeStage(state.profile.dob);
+    var items = baseChecks(stage.id);
+    (state.checklistCustom||[]).forEach(function(c){ items.push({ id:c.id, label:c.label, custom:true }); });
+    return items;
+  }
+  function todayChecks() {
+    var key = todayStr();
+    if (!state.checklistByDate[key]) state.checklistByDate[key] = {};
+    return state.checklistByDate[key];
+  }
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"})[c]; });
+  }
+
+  function renderTimeline(host, interactive) {
+    var stage = lifeStage(state.profile.dob);
+    host.innerHTML = "";
+    STAGES.forEach(function(s) {
+      var div = document.createElement("div");
+      var done = stage.months >= s.maxMo;
+      var current = stage.id === s.id;
+      div.className = "tl-item" + (done ? " done" : "") + (current ? " current" : "");
+      div.innerHTML = "<div class='tl-title'>" + s.label + (current ? " · now" : "") + "</div>" +
+        "<div class='tl-range'>" + s.range + "</div>" +
+        "<div class='tl-note'>" + (TIPS[s.id]||"").slice(0,90) + "…</div>";
+      if (interactive) {
+        div.style.cursor = "pointer";
+        div.addEventListener("click", function(){
+          navigate("care");
+          setCareTab(s.id);
+        });
+      }
+      host.appendChild(div);
+    });
+  }
+
+  function setCareTab(id) {
+    document.querySelectorAll("#careTabs button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-care")===id);
+    });
+    renderCareBody(id);
+  }
+
+  function navigate(view) {
+    document.querySelectorAll(".view").forEach(function(el){ el.classList.remove("active"); });
+    document.querySelectorAll(".nav button").forEach(function(el){ el.classList.remove("active"); });
+    var id = view || "home";
+    var section = document.getElementById("view-" + id);
+    if (!section) { id = "home"; section = document.getElementById("view-home"); }
+    section.classList.add("active");
+    var navMap = { home:"home", checklist:"checklist", care:"care", vet:"vet", more:"more", timeline:"more", risks:"care", track:"more", emergency:"more", donate:"more" };
+    var nb = document.querySelector('.nav button[data-nav="'+(navMap[id]||"more")+'"]');
+    if (id==="home"||id==="checklist"||id==="care"||id==="vet"||id==="more") {
+      nb = document.querySelector('.nav button[data-nav="'+id+'"]');
+    }
+    if (nb) nb.classList.add("active");
+    if (id==="home") renderHome();
+    if (id==="checklist") renderChecklist();
+    if (id==="care") renderCare();
+    if (id==="timeline") renderTimeline(document.getElementById("fullTimeline"), true);
+    if (id==="risks") renderRisks();
+    if (id==="vet") renderReminders();
+    if (id==="track") renderTrack();
+    if (id==="more") renderSources();
+    window.scrollTo(0,0);
+  }
+
+  function renderHome() {
+    ensureReminders(false);
+    var p = state.profile;
+    var stage = lifeStage(p.dob);
+    var b = bcsLabel(p.bcs);
+    document.getElementById("homeName").textContent = p.name || "Your Lab";
+    document.getElementById("homeAge").textContent = stage.ageLabel + " · " + stage.label;
+    document.getElementById("homeWeight").textContent = (p.weight||"—") + " lb";
+    var chip = document.getElementById("bcsChip");
+    chip.textContent = b.text; chip.className = "chip " + b.cls;
+    document.getElementById("stageChip").textContent = stage.label;
+    document.getElementById("homeTip").textContent = TIPS[stage.id] || "";
+    var items = checklistItems();
+    var doneMap = todayChecks();
+    var done = items.filter(function(i){ return doneMap[i.id]; }).length;
+    document.getElementById("homeCheckProg").textContent = done + "/" + items.length;
+    document.getElementById("homeCheckBar").style.width = (items.length ? 100*done/items.length : 0) + "%";
+    var next = null;
+    state.reminders.forEach(function(r){
+      var info = reminderDue(r);
+      if (!next || info.days < next.days) next = { r:r, info:info };
+    });
+    var nv = document.getElementById("homeNextVet");
+    if (!next) nv.textContent = "None set";
+    else if (next.info.overdue) nv.innerHTML = "<span style='color:var(--danger)'>"+escapeHtml(next.r.title)+" overdue</span>";
+    else nv.textContent = next.r.title + " · " + next.info.days + "d";
+    renderTimeline(document.getElementById("homeTimelineMini"), false);
+  }
+
+  function renderChecklist() {
+    var stage = lifeStage(state.profile.dob);
+    document.getElementById("checkStageNote").textContent = "Showing " + stage.label + " checklist items";
+    var items = checklistItems();
+    var doneMap = todayChecks();
+    var host = document.getElementById("checkList");
+    host.innerHTML = "";
+    document.getElementById("checkDate").textContent = todayStr();
+    var done = 0;
+    items.forEach(function(item){
+      var checked = !!doneMap[item.id];
+      if (checked) done++;
+      var row = document.createElement("div");
+      row.className = "check-item" + (checked ? " done" : "");
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = checked; cb.id = "c_"+item.id;
+      cb.addEventListener("change", function(){
+        var map = todayChecks();
+        if (cb.checked) map[item.id]=true; else delete map[item.id];
+        save(); renderChecklist(); renderHome();
+      });
+      var lab = document.createElement("label");
+      lab.className = "label"; lab.htmlFor = cb.id; lab.textContent = item.label;
+      row.appendChild(cb); row.appendChild(lab);
+      if (item.custom) {
+        var del = document.createElement("button");
+        del.className="btn small"; del.type="button"; del.textContent="Remove";
+        del.addEventListener("click", function(){
+          state.checklistCustom = state.checklistCustom.filter(function(c){return c.id!==item.id;});
+          save(); renderChecklist();
+        });
+        row.appendChild(del);
+      }
+      host.appendChild(row);
+    });
+    document.getElementById("checkProgLabel").textContent = done+" of "+items.length+" done · resets at midnight";
+    document.getElementById("checkBar").style.width = (items.length?100*done/items.length:0)+"%";
+  }
+
+  function renderCare() {
+    var stage = lifeStage(state.profile.dob);
+    var tabs = document.getElementById("careTabs");
+    if (!tabs.dataset.ready) {
+      tabs.innerHTML = "";
+      STAGES.forEach(function(s){
+        var btn = document.createElement("button");
+        btn.type="button"; btn.setAttribute("data-care", s.id); btn.textContent = s.short;
+        btn.addEventListener("click", function(){ setCareTab(s.id); });
+        tabs.appendChild(btn);
+      });
+      tabs.dataset.ready="1";
+    }
+    document.querySelectorAll("#careTabs button").forEach(function(btn){
+      btn.classList.toggle("current-stage", btn.getAttribute("data-care")===stage.id);
+    });
+    var active = document.querySelector("#careTabs button.active");
+    setCareTab(active ? active.getAttribute("data-care") : stage.id);
+  }
+
+  function renderCareBody(id) {
+    var host = document.getElementById("careContent");
+    host.innerHTML = "";
+    (CARE[id]||[]).forEach(function(sec, idx){
+      var d = document.createElement("details");
+      if (idx===0) d.open = true;
+      d.innerHTML = "<summary>"+sec.title+"</summary><div class='body'>"+sec.html+"</div>";
+      host.appendChild(d);
+    });
+  }
+
+  function renderRisks() {
+    var host = document.getElementById("risksContent");
+    host.innerHTML = "";
+    RISKS.forEach(function(sec, idx){
+      var d = document.createElement("details");
+      if (idx===0) d.open = true;
+      d.innerHTML = "<summary>"+sec.title+"</summary><div class='body'>"+sec.html+"</div>";
+      host.appendChild(d);
+    });
+  }
+
+  function renderReminders() {
+    ensureReminders(false);
+    var stage = lifeStage(state.profile.dob);
+    var note = {
+      puppy: "Puppy cadence: visits about every 3–4 weeks to ~16 weeks for DHPP series (AAHA: ≥3 doses 6–16 weeks).",
+      adolescent: "Annual wellness after puppy series; finish 1-year DHPP booster timing with your clinic.",
+      youngAdult: "Annual wellness; plan OFA at ≥24 months and CAER eyes if breeding/screening.",
+      adult: "Annual wellness for healthy adults.",
+      transition: "Shift toward every 6 months + senior labs (AAHA 2023).",
+      senior: "Semiannual wellness; CBC/chem/UA 6–12 mo; T4 & BP yearly (AAHA)."
+    };
+    document.getElementById("vetCadenceNote").textContent = note[stage.id] || "";
+    var host = document.getElementById("reminderList");
+    host.innerHTML = "";
+    var sorted = state.reminders.slice().sort(function(a,b){ return reminderDue(a).days - reminderDue(b).days; });
+    sorted.forEach(function(r){
+      var info = reminderDue(r);
+      var row = document.createElement("div");
+      row.className = "list-row";
+      var left = document.createElement("div");
+      left.innerHTML = "<strong>"+escapeHtml(r.title)+"</strong><div class='muted'>"+escapeHtml(r.type)+" · every "+r.intervalMonths+" mo<br>Last: "+escapeHtml(r.lastDone||"—")+" · Due: "+info.due+"</div>";
+      var right = document.createElement("div");
+      right.style.textAlign="right";
+      var chip = document.createElement("span");
+      chip.className = "chip "+(info.overdue?"danger":info.soon?"warn":"ok");
+      chip.textContent = info.overdue ? ("Overdue "+Math.abs(info.days)+"d") : (info.days===0?"Due today":("In "+info.days+"d"));
+      var edit = document.createElement("button"); edit.className="btn small"; edit.type="button"; edit.textContent="Edit"; edit.style.marginTop="6px";
+      edit.addEventListener("click", function(){ openReminderModal(r); });
+      var mark = document.createElement("button"); mark.className="btn small"; mark.type="button"; mark.textContent="Done today"; mark.style.marginTop="4px";
+      mark.addEventListener("click", function(){ r.lastDone = todayStr(); save(); renderReminders(); renderHome(); });
+      right.appendChild(chip); right.appendChild(document.createElement("br")); right.appendChild(edit); right.appendChild(document.createElement("br")); right.appendChild(mark);
+      row.appendChild(left); row.appendChild(right); host.appendChild(row);
+    });
+    maybeNotify();
+  }
+
+  function renderWeightChart() {
+    var host = document.getElementById("weightChart");
+    var pts = (state.weights||[]).slice().sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+    if (!pts.length) { host.innerHTML = "<p class='muted'>Log a weight to see the trend.</p>"; return; }
+    var w=360,h=160,padL=36,padR=12,padT=16,padB=28;
+    var weights = pts.map(function(p){return Number(p.weight);});
+    var min = Math.min.apply(null, weights)-1, max = Math.max.apply(null, weights)+1;
+    if (max===min){ max+=1; min-=1; }
+    function x(i){ return padL + (pts.length===1 ? (w-padL-padR)/2 : i*(w-padL-padR)/(pts.length-1)); }
+    function y(v){ return padT + (max-v)*(h-padT-padB)/(max-min); }
+    var path = pts.map(function(p,i){ return (i?"L":"M")+x(i).toFixed(1)+" "+y(p.weight).toFixed(1); }).join(" ");
+    var dots = pts.map(function(p,i){ return '<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.weight).toFixed(1)+'" r="3.5" fill="#C4A35A" stroke="#1B3A2F" stroke-width="1.5"/>'; }).join("");
+    var labels = '<text x="'+x(0)+'" y="'+(h-8)+'" font-size="10" fill="#6B756F" text-anchor="start">'+pts[0].date.slice(5)+"</text>";
+    if (pts.length>1) labels += '<text x="'+x(pts.length-1)+'" y="'+(h-8)+'" font-size="10" fill="#6B756F" text-anchor="end">'+pts[pts.length-1].date.slice(5)+"</text>";
+    host.innerHTML = '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Weight trend"><rect width="'+w+'" height="'+h+'" fill="#FFFBF4" rx="8"/><text x="4" y="'+(padT+4)+'" font-size="10" fill="#6B756F">'+max.toFixed(0)+'</text><text x="4" y="'+(h-padB)+'" font-size="10" fill="#6B756F">'+min.toFixed(0)+'</text><path d="'+path+'" fill="none" stroke="#2A5243" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+dots+labels+"</svg>";
+  }
+
+  function renderTrack() {
+    document.getElementById("weightInput").value = state.profile.weight || "";
+    document.getElementById("bcsInput").value = String(state.profile.bcs || 5);
+    renderWeightChart();
+    var stage = lifeStage(state.profile.dob);
+    document.getElementById("qolCard").style.opacity = (stage.id==="senior"||stage.id==="transition") ? "1" : "0.85";
+    var host = document.getElementById("qolSliders");
+    if (!host.dataset.ready) {
+      host.innerHTML = "";
+      QOL_KEYS.forEach(function(k){
+        var div = document.createElement("div");
+        div.className = "slider-row";
+        div.innerHTML = "<label><span>"+k.label+"</span><span id='qolv_"+k.id+"'>5</span></label><input type='range' min='0' max='10' value='5' id='qol_"+k.id+"' />";
+        host.appendChild(div);
+        div.querySelector("input").addEventListener("input", updateQolTotal);
+      });
+      host.dataset.ready = "1";
+    }
+    updateQolTotal();
+    var recent = (state.qol||[]).slice(-5).reverse();
+    document.getElementById("qolHistory").innerHTML = recent.length ? ("Recent: "+recent.map(function(q){return q.date+" · "+q.total;}).join(" · ")) : "No scores saved yet.";
+  }
+
+  function updateQolTotal() {
+    var total = 0;
+    QOL_KEYS.forEach(function(k){
+      var el = document.getElementById("qol_"+k.id);
+      var v = el ? Number(el.value) : 0;
+      total += v;
+      var lab = document.getElementById("qolv_"+k.id);
+      if (lab) lab.textContent = String(v);
+    });
+    document.getElementById("qolTotal").textContent = "Total: "+total+" / 70";
+    var chip = document.getElementById("qolChip");
+    if (total >= 35) { chip.textContent = "Acceptable (≥35)"; chip.className = "chip ok"; }
+    else { chip.textContent = "Discuss with vet"; chip.className = "chip warn"; }
+  }
+
+  function renderSources() {
+    document.getElementById("sourcesList").innerHTML = SOURCES.map(function(s){
+      return '<a href="'+s.href+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(s.title)+"<span>"+escapeHtml(s.site)+"</span></a>";
+    }).join("");
+  }
+
+  function openProfile() {
+    var p = state.profile;
+    document.getElementById("pName").value = p.name||"";
+    document.getElementById("pDob").value = p.dob||"";
+    document.getElementById("pWeight").value = p.weight||"";
+    document.getElementById("pBcs").value = String(p.bcs||5);
+    document.getElementById("pClinic").value = p.clinic||"";
+    document.getElementById("profileModal").classList.add("open");
+  }
+  function openReminderModal(r) {
+    document.getElementById("reminderTitle").textContent = r ? "Edit reminder" : "Add reminder";
+    document.getElementById("rId").value = r ? r.id : "";
+    document.getElementById("rTitle").value = r ? r.title : "";
+    document.getElementById("rType").value = r ? r.type : "Wellness exam";
+    document.getElementById("rLast").value = r ? (r.lastDone||todayStr()) : todayStr();
+    document.getElementById("rInterval").value = String(r ? r.intervalMonths : 12);
+    document.getElementById("deleteReminder").style.display = r ? "inline-block" : "none";
+    document.getElementById("reminderModal").classList.add("open");
+  }
+
+  function maybeNotify() {
+    var status = document.getElementById("notifyStatus");
+    if (!("Notification" in window)) { status.textContent = "Browser notifications not available — using in-app badges."; return; }
+    status.textContent = "Notification permission: " + Notification.permission;
+    if (Notification.permission !== "granted") return;
+    var key = "labYearsFL.notified."+todayStr();
+    if (sessionStorage.getItem(key)) return;
+    var overdue = state.reminders.filter(function(r){ return reminderDue(r).overdue; });
+    if (overdue.length) {
+      try { new Notification("Lab Years", { body: overdue.length+" reminder(s) overdue for "+(state.profile.name||"your Lab") }); sessionStorage.setItem(key,"1"); } catch(e){}
+    }
+  }
+
+  document.querySelectorAll(".nav button, [data-nav]").forEach(function(btn){
+    btn.addEventListener("click", function(){ var v=btn.getAttribute("data-nav"); if(v) navigate(v); });
+  });
+  document.getElementById("copyBtcBtn").addEventListener("click", copyBtcAddress);
+  document.getElementById("editProfileBtn").addEventListener("click", openProfile);
+  document.getElementById("editProfileBtn2").addEventListener("click", openProfile);
+  document.getElementById("closeProfile").addEventListener("click", function(){ document.getElementById("profileModal").classList.remove("open"); });
+  document.getElementById("saveProfile").addEventListener("click", function(){
+    var prev = lifeStage(state.profile.dob).id;
+    state.profile.name = document.getElementById("pName").value.trim() || "Lab";
+    state.profile.dob = document.getElementById("pDob").value;
+    state.profile.weight = Number(document.getElementById("pWeight").value) || state.profile.weight;
+    state.profile.bcs = Number(document.getElementById("pBcs").value) || 5;
+    state.profile.clinic = document.getElementById("pClinic").value.trim();
+    var next = lifeStage(state.profile.dob).id;
+    if (prev !== next) ensureReminders(true);
+    state.weights.push({ date: todayStr(), weight: state.profile.weight, bcs: state.profile.bcs });
+    save();
+    document.getElementById("profileModal").classList.remove("open");
+    renderHome();
+  });
+  document.getElementById("addCustomCheck").addEventListener("click", function(){
+    var val = document.getElementById("customCheck").value.trim();
+    if (!val) return;
+    state.checklistCustom.push({ id:"c_"+Date.now(), label:val });
+    document.getElementById("customCheck").value="";
+    save(); renderChecklist();
+  });
+  document.getElementById("addReminderBtn").addEventListener("click", function(){ openReminderModal(null); });
+  document.getElementById("closeReminder").addEventListener("click", function(){ document.getElementById("reminderModal").classList.remove("open"); });
+  document.getElementById("saveReminder").addEventListener("click", function(){
+    var id = document.getElementById("rId").value;
+    var obj = {
+      id: id || ("r_"+Date.now()),
+      title: document.getElementById("rTitle").value.trim() || document.getElementById("rType").value,
+      type: document.getElementById("rType").value,
+      lastDone: document.getElementById("rLast").value || todayStr(),
+      intervalMonths: Number(document.getElementById("rInterval").value) || 12
+    };
+    if (id) state.reminders = state.reminders.map(function(r){ return r.id===id?obj:r; });
+    else state.reminders.push(obj);
+    save(); document.getElementById("reminderModal").classList.remove("open"); renderReminders(); renderHome();
+  });
+  document.getElementById("deleteReminder").addEventListener("click", function(){
+    var id = document.getElementById("rId").value;
+    state.reminders = state.reminders.filter(function(r){ return r.id!==id; });
+    save(); document.getElementById("reminderModal").classList.remove("open"); renderReminders(); renderHome();
+  });
+  document.getElementById("reseedsRemindersBtn").addEventListener("click", function(){
+    if (confirm("Replace reminders with defaults for the current life stage?")) { ensureReminders(true); renderReminders(); renderHome(); }
+  });
+  document.getElementById("notifyPermBtn").addEventListener("click", function(){
+    if (!("Notification" in window)) { document.getElementById("notifyStatus").textContent="Notifications API not available."; return; }
+    Notification.requestPermission().then(function(){ maybeNotify(); renderReminders(); });
+  });
+  document.getElementById("logWeightBtn").addEventListener("click", function(){
+    var w = Number(document.getElementById("weightInput").value);
+    var b = Number(document.getElementById("bcsInput").value);
+    if (!w) return;
+    state.profile.weight=w; state.profile.bcs=b;
+    state.weights.push({ date: todayStr(), weight:w, bcs:b });
+    save(); renderTrack(); renderHome();
+  });
+  document.getElementById("saveQolBtn").addEventListener("click", function(){
+    var scores={}, total=0;
+    QOL_KEYS.forEach(function(k){ var v=Number(document.getElementById("qol_"+k.id).value); scores[k.id]=v; total+=v; });
+    state.qol.push({ date: todayStr(), scores:scores, total:total });
+    save(); renderTrack();
+  });
+  document.getElementById("exportBtn").addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify(state,null,2)], {type:"application/json"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="lab-years-full-life-"+todayStr()+".json"; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.getElementById("importBtn").addEventListener("click", function(){ document.getElementById("importFile").click(); });
+  document.getElementById("importFile").addEventListener("change", function(e){
+    var file=e.target.files&&e.target.files[0]; if(!file) return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      try {
+        var data=JSON.parse(String(reader.result));
+        state=Object.assign(defaultState(), data, { profile: Object.assign(defaultState().profile, data.profile||{}) });
+        save(); navigate("home"); alert("Import complete.");
+      } catch(err){ alert("Could not import that file."); }
+    };
+    reader.readAsText(file);
+  });
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if (confirm("Erase all Lab Years Full Life data on this device?")) {
+      localStorage.removeItem(STORAGE_KEY); state=defaultState(); save(); navigate("home");
+    }
+  });
+
+  ensureReminders(false);
+  renderSources();
+  navigate("home");
+})();
+</script>
+</body>
+</html>
